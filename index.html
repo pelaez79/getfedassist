@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FedAssist Pro — Your Federal Assistant | GovCon Consulting for Local Service Companies</title>
+<meta name="description" content="FedAssist Pro walks local service companies from zero to their first federal proposal: guided SAM.gov registration, a daily opportunity watch with honest triage, and proposals assembled with you. No contracts promised. Ever. We never take a % of your contract.">
+<style>
+/* ============ TOKENS (fijados antes que pantallas — regla T151) ============ */
+:root{
+  --bg:#F6F8FA;            /* papel gris-azul frío — NO crema */
+  --surface:#FFFFFF;
+  --ink:#0C2340;           /* azul federal profundo */
+  --ink-2:#3D5875;         /* texto secundario */
+  --line:#D7E0E9;
+  --accent:#A97E1F;        /* dorado sello, uso mínimo */
+  --accent-soft:#F3ECD9;
+  --green:#1E7B45; --amber:#B47908; --red:#B3352B;
+  --cta-bg:#D9B45C; --cta-ink:#0C2340;
+  --radius:12px; --radius-s:8px;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A1622; --surface:#10202F; --ink:#EAF1F7; --ink-2:#A9BCD0;
+    --line:#243A4F; --accent:#D9B45C; --accent-soft:#26303C;
+    --cta-bg:#D9B45C; --cta-ink:#0C2340;
+  }
+}
+/* ============ BASE ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--s3)}
+section{padding:var(--s6) 0;border-top:1px solid var(--line)}
+h1,h2{font-family:var(--font-display);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:var(--s2)}
+h3{font-size:1.12rem;line-height:1.35}
+p.lede{color:var(--ink-2);max-width:62ch}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--s2)}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) 0}
+.brand{font-family:var(--font-display);font-size:1.25rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
+nav a.navlink{text-decoration:none;color:var(--ink-2);font-size:.95rem}
+nav a.navlink:hover{color:var(--ink)}
+.lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:.85rem;font-weight:700;padding:6px 14px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+/* ============ BOTONES (un solo estilo) ============ */
+.btn{display:inline-block;background:var(--cta-bg);color:var(--cta-ink);text-decoration:none;font-weight:700;font-size:1.02rem;padding:14px 28px;border-radius:var(--radius-s);border:1px solid var(--cta-bg);cursor:pointer}
+.btn:hover{opacity:.9}
+.btn.small{padding:9px 18px;font-size:.92rem}
+/* ============ HERO ============ */
+.hero{padding:var(--s7) 0 var(--s6);border-top:0}
+.hero h1{font-size:clamp(2.3rem,5.6vw,3.6rem);max-width:16ch;margin-bottom:var(--s3)}
+.hero .sub{font-size:1.18rem;color:var(--ink-2);max-width:58ch;margin-bottom:var(--s4)}
+.hero .micro{margin-top:var(--s2);font-size:.92rem;color:var(--ink-2)}
+/* ============ FRASE DE CONFIANZA ============ */
+.trust{background:var(--ink);color:#EAF1F7}
+@media (prefers-color-scheme: dark){.trust{background:#060D15}}
+.trust blockquote{font-family:var(--font-display);font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.35;max-width:26em}
+.trust p{margin-top:var(--s3);color:#A9BCD0;max-width:62ch}
+/* ============ PASOS ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s4)}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3)}
+.step .num{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.step h3{margin:var(--s1) 0 var(--s1)}
+.step p{color:var(--ink-2);font-size:.98rem}
+.step .meta{margin-top:var(--s2);font-size:.85rem;font-weight:600;color:var(--ink)}
+/* Tarjeta de ejemplo (semáforo) */
+.sample{margin-top:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);max-width:640px}
+.sample .tag{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.sample .row{display:flex;gap:var(--s2);align-items:flex-start;margin-top:var(--s2)}
+.dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%;margin-top:6px}
+.dot.g{background:var(--green)} .dot.a{background:var(--amber)} .dot.r{background:var(--red)}
+.sample .row p{color:var(--ink-2);font-size:.95rem}
+.sample .row strong{color:var(--ink)}
+/* ============ PRECIOS ============ */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s4)}
+.opts{border:1px dashed var(--line);border-radius:var(--radius);padding:var(--s3);margin-top:var(--s4);background:var(--surface)}
+.opts-h{font-weight:700;margin-bottom:var(--s1)}
+.opts ul{list-style:none}
+.opts li{padding:4px 0;color:var(--ink-2);font-size:.97rem}
+.risk-cluster{margin-top:var(--s3);font-weight:600}
+.flag-ico{vertical-align:-2px;margin-right:8px;border:1px solid var(--line);border-radius:2px}
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);display:flex;flex-direction:column}
+.price-card.featured{border:2px solid var(--accent)}
+.price-card .plan{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.price-card .amount{font-family:var(--font-display);font-size:2.5rem;font-weight:700;margin:var(--s1) 0 0}
+.price-card .per{color:var(--ink-2);font-size:.95rem;margin-bottom:var(--s2)}
+.price-card ul{list-style:none;margin-top:var(--s1)}
+.price-card li{display:flex;gap:10px;padding:6px 0;color:var(--ink-2);font-size:.96rem}
+.price-card li svg{flex:0 0 auto;margin-top:3px}
+.far-line{margin-top:var(--s4);background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);padding:var(--s3);font-size:1.05rem;font-weight:600;text-align:center}
+/* ============ FIT CHECK ============ */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s4)}
+.fit .col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3)}
+.fit ul{list-style:none;margin-top:var(--s2)}
+.fit li{display:flex;gap:10px;padding:7px 0;color:var(--ink-2)}
+.fit li svg{flex:0 0 auto;margin-top:3px}
+/* ============ PRUEBA HONESTA ============ */
+.proof-list{margin-top:var(--s3);display:grid;gap:var(--s2);max-width:70ch}
+.proof-list p{color:var(--ink-2)}
+.proof-list strong{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+.stat .n{font-family:var(--font-display);font-size:2rem;font-weight:700}
+.stat .l{color:var(--ink-2);font-size:.92rem;max-width:22ch}
+.source{margin-top:var(--s2);font-size:.85rem;color:var(--ink-2)}
+/* ============ FAQ ============ */
+details{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-top:var(--s2)}
+summary{cursor:pointer;font-weight:700;padding:var(--s2) var(--s3);list-style:none;display:flex;justify-content:space-between;gap:var(--s2)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--font-display);color:var(--accent);font-size:1.3rem;line-height:1}
+details[open ] summary::after{content:"–"}
+details .a{padding:0 var(--s3) var(--s3);color:var(--ink-2);max-width:68ch}
+/* ============ CAPTURA ============ */
+.capture{background:var(--ink);color:#EAF1F7;border-top:0}
+@media (prefers-color-scheme: dark){.capture{background:#060D15}}
+.capture h2{color:#EAF1F7}
+.capture p.lede{color:#A9BCD0}
+form{margin-top:var(--s4);display:grid;gap:var(--s2);max-width:520px}
+label{font-weight:600;font-size:.95rem;display:block}
+input{width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-size:1rem;color:#0C2340;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--radius-s)}
+form .note{font-size:.9rem;color:#A9BCD0}
+.sms-alt{margin-top:var(--s3);color:#A9BCD0}
+.sms-alt a{color:#D9B45C;font-weight:700}
+/* ============ FOOTER ============ */
+footer{padding:var(--s4) 0 var(--s5);color:var(--ink-2);font-size:.9rem}
+footer .cols{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between}
+/* ============ RESPONSIVE ============ */
+@media (max-width:820px){
+  .steps,.prices,.fit{grid-template-columns:1fr}
+  nav a.navlink{display:none}
+  section{padding:var(--s5) 0}
+  .hero{padding:var(--s5) 0}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">FedAssist Pro<small data-i18n="brand_tag">Your federal assistant</small></a>
+    <nav>
+      <a class="navlink" href="#how" data-i18n="nav_how">How it works</a>
+      <a class="navlink" href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a class="navlink" href="#faq" data-i18n="nav_faq">FAQ</a>
+      <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+        <button type="button" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" id="btn-es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn small" href="#diagnosis" data-i18n="nav_cta">Book your free diagnosis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ① HERO -->
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="hero_eyebrow">For local service companies — janitorial · HVAC &amp; plumbing · grounds · waste</p>
+    <h1 data-i18n="hero_h1">The federal government already buys what you sell.</h1>
+    <p class="sub" data-i18n="hero_sub">It just buys it through a system designed to confuse you. FedAssist Pro walks you from zero to your first proposal — guided SAM.gov registration, a weekly shortlist of contracts you can actually bid, and proposals assembled with you, step by step. Without promising contracts. Ever.</p>
+    <a class="btn" href="#diagnosis" data-i18n="cta_main">Book your free GovCon diagnosis</a>
+    <p class="micro" data-i18n="hero_micro">Free 20-minute diagnosis · We are not SAM.gov — registration itself is free. If there is no federal lane for your trade, we tell you honestly — before you pay anything.</p>
+  </div>
+</div>
+
+<!-- ② EL PROBLEMA -->
+<section id="problem">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="prob_eyebrow">The problem</p>
+    <h2 data-i18n="prob_h2">Why good companies never win a federal contract</h2>
+    <div class="steps">
+      <div class="step">
+        <h3 data-i18n="prob_1t">Registered ≠ in the game</h3>
+        <p data-i18n="prob_1">SAM.gov is a registry, not a pipeline. Thousands of companies register, activate — and hear nothing, because nobody is watching for the contracts that fit them. Being registered, by itself, wins exactly $0.</p>
+      </div>
+      <div class="step">
+        <h3 data-i18n="prob_2t">Spray &amp; pray burns your weeks</h3>
+        <p data-i18n="prob_2">Bidding everything that moves means pricing jobs you are not eligible for, set aside for categories you do not hold, or floored below the legal wage — and finding out after the work is done. Most notices were never yours to win.</p>
+      </div>
+      <div class="step">
+        <h3 data-i18n="prob_3t">The mills take the easy money</h3>
+        <p data-i18n="prob_3">$599 to file a free form — then silence. No watch, no filter, no proposals. The registration was never the hard part. The system after it is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ FRASE DE CONFIANZA -->
+<section class="trust">
+  <div class="wrap">
+    <blockquote data-i18n="trust_quote">“SAM.gov is free, and registering yourself is free too. You pay us for the complete system — and for not walking it alone.”</blockquote>
+    <p data-i18n="trust_note">That is the first thing we tell every client. Registration mills charge hundreds of dollars just to file the free form, without telling you it is free. We would rather you hear it from us.</p>
+  </div>
+</section>
+
+<!-- ③ CÓMO FUNCIONA -->
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="how_eyebrow">The system</p>
+    <h2 data-i18n="how_h2">How it works</h2>
+    <p class="lede" data-i18n="how_lede">Three parts. Plain language. You always know which step you are on — and we assume zero federal experience, because that is the normal starting point.</p>
+    <div class="steps">
+      <div class="step">
+        <p class="num" data-i18n="s1_num">Step 1</p>
+        <h3 data-i18n="s1_h">Guided kickoff</h3>
+        <p data-i18n="s1_p">We register your business in SAM.gov screen by screen until it is active — you type your own sensitive data, we guide every click. You also get a data drill of your trade: how much the government buys, who buys it, and where a company your size fits. Plus your NAICS codes (the categories the government files purchases under) and a professional capability statement.</p>
+        <p class="meta" data-i18n="s1_meta">One-time setup · Typically 2–4 weeks — SAM's validation clock, not ours</p>
+      </div>
+      <div class="step">
+        <p class="num" data-i18n="s2_num">Step 2</p>
+        <h3 data-i18n="s2_h">Daily watch, weekly short list</h3>
+        <p data-i18n="s2_p">A watcher scans new federal notices daily with your codes, your area and your price range. Every candidate is triaged before it reaches you: Is the money real — above a sane profit floor? Is subcontracting even legal on this notice? Who holds it now, and when does it re-compete? You get one shortlist a week, each opportunity verified against the real notice and summarized in plain language. We recommend pursuing 1–2 a month, based on your real capacity. Not everything that moves.</p>
+        <p class="meta" data-i18n="s2_meta">Weekly report · Re-compete and deadline alerts included</p>
+      </div>
+      <div class="step">
+        <p class="num" data-i18n="s3_num">Step 3</p>
+        <h3 data-i18n="s3_h">Proposal, assembled</h3>
+        <p data-i18n="s3_p">When you choose one to pursue, we extract every requirement, build the compliance checklist and assemble the complete package with your information — then review it adversarially before it goes out. You set your price. You sign. You click send.</p>
+        <p class="meta" data-i18n="s3_meta">Per project · Your price, your signature, your send button</p>
+      </div>
+    </div>
+
+    <div class="sample" aria-label="Example opportunity card">
+      <p class="tag" data-i18n="sample_tag">Example — this is what a weekly card looks like</p>
+      <div class="row"><span class="dot g" aria-hidden="true"></span><p><strong data-i18n="sample_g_t">Green — fits you.</strong> <span data-i18n="sample_g">Janitorial services for a federal building near you. Your size, your area, enough time to bid. Quote sheet attached.</span></p></div>
+      <div class="row"><span class="dot a" aria-hidden="true"></span><p><strong data-i18n="sample_a_t">Amber — fits, with conditions.</strong> <span data-i18n="sample_a">Grounds work, but the deadline is tight and it needs a license you are still renewing. Possible — your call.</span></p></div>
+      <div class="row"><span class="dot r" aria-hidden="true"></span><p><strong data-i18n="sample_r_t">Red — skip it.</strong> <span data-i18n="sample_r">Reserved for a category your business does not qualify for, or priced below the legal wage floor. We show you why, so you never waste a week on it.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ PRECIOS -->
+<section id="pricing">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="pr_eyebrow">Pricing</p>
+    <h2 data-i18n="pr_h2">Published prices. No surprises.</h2>
+    <p class="lede" data-i18n="pr_lede">The same prices for everyone, on this page, before we ever talk. Compare: registration mills charge $599 for the free form alone.</p>
+    <div class="opts">
+      <p class="opts-h" data-i18n="opt_h">Your real options, honestly</p>
+      <ul>
+        <li data-i18n="opt_1">Do it yourself on SAM.gov — free. The cost is your time, and validation errors that can delay activation for weeks.</li>
+        <li data-i18n="opt_2">APEX Accelerators — free, government-funded help. The cost is waiting lists and office hours.</li>
+        <li data-i18n="opt_3">Registration firms — most never publish a total price. Ask yourself why.</li>
+        <li data-i18n="opt_4">FedAssist Pro — the total price is published right below, before we ever talk.</li>
+      </ul>
+    </div>
+    <div class="prices">
+      <div class="price-card">
+        <p class="plan" data-i18n="p1_plan">GovCon Kickoff</p>
+        <p class="amount">$997</p>
+        <p class="per" data-i18n="p1_per">one-time</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p1_a">SAM.gov registration guided screen by screen, until active with your UEI (your business's federal ID number)</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p1_b">Data drill of your trade: what the government buys, which agencies, how much goes to small businesses</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p1_c">NAICS/PSC codes selected and SBA profile completed</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p1_d">Professional capability statement for your company</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p1_e">Your weekly watcher configured and on from week one</span></li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <p class="plan" data-i18n="p2_plan">Watch + Pipeline</p>
+        <p class="amount">$399</p>
+        <p class="per" data-i18n="p2_per">per month · month to month · no lock-in</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p2_a">Weekly shortlist filtered to your trade, area and capacity — green, amber, red</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p2_b">Plain-language summary and a quote sheet for every opportunity</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p2_c">Re-compete and deadline alerts for your sector</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p2_d">Step-by-step guidance through every process, Ley #1 style: one instruction at a time</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p2_e">Cancel anytime — your SAM account, capability statement and documents stay yours</span></li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <p class="plan" data-i18n="p3_plan">Assembled Proposal</p>
+        <p class="amount">$750</p>
+        <p class="per" data-i18n="p3_per">per project · fixed fee</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p3_a">Complete extraction of every requirement in the solicitation</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p3_b">Compliance checklist — nothing left to chance or to memory</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p3_c">Full package assembled with your company's information</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p3_d">Adversarial review (red team) before it goes out</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="p3_e">You approve it, set your price, sign it and send it</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="risk-cluster" data-i18n="risk_cluster">Month to month — cancel anytime · No % of your contracts, ever · The full price is on this page — no surprise charges on a sales call.</p>
+    <p class="far-line" data-i18n="far_line">We never take a % of your contracts — it's illegal (FAR 52.203-5), and we wouldn't if it weren't.</p>
+  </div>
+</section>
+
+<!-- ⑤ PARA QUIÉN ES / NO ES -->
+<section id="fit">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="fit_eyebrow">Fit check</p>
+    <h2 data-i18n="fit_h2">Read this before you book anything</h2>
+    <div class="fit">
+      <div class="col">
+        <h3 data-i18n="fit_yes_h">FedAssist Pro is for you if…</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="fit_y1">You run a local service company — janitorial, HVAC, plumbing, grounds, waste — with crews, licenses and insurance in order.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="fit_y2">You have never registered in SAM.gov — or you tried, hit the validation wall, and gave up. That second case is the one we see most.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="fit_y3">You can actually perform the work if you win. The system gets you to the table; your crews do the rest.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5 6 12 14 3.5"/></svg><span data-i18n="fit_y4">You want a system and a guide — not a miracle, and not another software login to figure out alone.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 data-i18n="fit_no_h">It is not for you if…</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg><span data-i18n="fit_n1">You want a guaranteed contract. Nobody honest can sell you that — see the pricing section above for why the ones who promise it are breaking the law.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg><span data-i18n="fit_n2">You cannot staff, license or insure the work yet. Get that in order first; the federal lane will still be there.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg><span data-i18n="fit_n3">Your trade has no real federal lane. Some don't — and the free diagnosis exists precisely to tell you that before you spend a dollar.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg><span data-i18n="fit_n4">You want someone to bid in your name and hand you the money. That is not how federal contracting works, and it is not this service.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ PRUEBA HONESTA -->
+<section id="proof">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="proof_eyebrow">The honest part</p>
+    <h2 data-i18n="proof_h2">No testimonials. No logos. Just the work.</h2>
+    <p class="lede" data-i18n="proof_lede">FedAssist Pro is new, and we will not decorate this page with other people's results or invented numbers. Here is what exists today — and it is documented.</p>
+    <div class="proof-list">
+      <p><strong data-i18n="proof_1t">Built by an operator, not a marketing team.</strong> <span data-i18n="proof_1">FedAssist Pro is run by Henry A Pelaez, a SAM.gov-registered prime contractor whose own federal registration is active. He prepares real federal proposals — documented step by step, including the parts that went wrong — and the watcher, triage and checklists we sell are the same ones running his own bids.</span></p>
+      <p><strong data-i18n="proof_2t">His own registration, the hard way.</strong> <span data-i18n="proof_2">His automatic validation failed, like it does for half the businesses that try. He worked the manual route — documents, a Federal Service Desk ticket, corrections — until his UEI was issued and the full registration was submitted. That error playbook is now built into the Kickoff, so clients do not walk it alone.</span></p>
+      <p><strong data-i18n="proof_3t">A full proposal dry-run, on the record.</strong> <span data-i18n="proof_3">Before offering proposal assembly to anyone, we ran a complete dry-run against a live federal janitorial solicitation: every requirement extracted, the legal wage floor checked, the package assembled and red-teamed. What the dry-run could not prove is written down as a gap — not hidden, not rounded up.</span></p>
+    </div>
+    <div class="stats">
+      <div class="stat"><p class="n">190</p><p class="l" data-i18n="stat_1">federal janitorial contracts signed with work in Florida, FY2025</p></div>
+      <div class="stat"><p class="n">260</p><p class="l" data-i18n="stat_2">federal HVAC &amp; plumbing contracts signed with work in Florida, FY2025</p></div>
+      <div class="stat"><p class="n">184</p><p class="l" data-i18n="stat_3">federal grounds maintenance contracts signed with work in Florida, FY2025</p></div>
+    </div>
+    <p class="source" data-i18n="stat_src">Source: USAspending.gov — the federal government's own spending records. The market is real and public. Whether your company fits it is what the diagnosis is for.</p>
+  </div>
+</section>
+
+<!-- ⑦ FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2 data-i18n="faq_h2">Straight answers</h2>
+
+    <details>
+      <summary data-i18n="q1">Isn't SAM.gov free?</summary>
+      <p class="a" data-i18n="a1">Yes — completely free, and we will say it before anyone else does. You can register yourself tonight. What you pay us for is everything around the form: the market drill for your trade, your capability statement, the weekly filtered watch, the proposal assembly, and a guide who has already made the mistakes so you don't have to.</p>
+    </details>
+    <details>
+      <summary data-i18n="q2">Do you guarantee I will win a contract?</summary>
+      <p class="a" data-i18n="a2">No. And distrust anyone who does — taking a percentage of a federal award is illegal (FAR 52.203-5), which tells you what kind of operation promises that. What we do guarantee is the work: an active registration, the right opportunities in front of you every week, and every proposal properly assembled. Winning depends on your price and your performance — that part is yours, and it should be.</p>
+    </details>
+    <details>
+      <summary data-i18n="q3">Can I do this in Spanish?</summary>
+      <p class="a" data-i18n="a3">Yes. English is our main language and Spanish is a full second option — guidance, summaries and calls can all run in Spanish. Use the EN/ES toggle at the top of this page: this entire site, not just the headline, is in Spanish too.</p>
+    </details>
+    <details>
+      <summary data-i18n="q4">Can I cancel Watch + Pipeline?</summary>
+      <p class="a" data-i18n="a4">Anytime. It is month to month, with no lock-in and no cancellation maze. If you cancel, everything stays yours: your SAM.gov registration, your capability statement and your documents. We would rather earn the next month than lock you into it.</p>
+    </details>
+    <details>
+      <summary data-i18n="q5">I have zero experience with government contracts. Is that a problem?</summary>
+      <p class="a" data-i18n="a5">That is the normal starting point — the service is designed assuming zero federal background. We lead, one instruction at a time, and explain every term the first time it appears (UEI, NAICS, set-aside — all of it). Your only jobs: type your own sensitive data, choose your price, sign, and do the work if you win.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ⑧ CAPTURA -->
+<section class="capture" id="diagnosis">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="cap_eyebrow">Start here</p>
+    <h2 data-i18n="cap_h2">Book your free GovCon diagnosis</h2>
+    <p class="lede" data-i18n="cap_lede">Twenty minutes. We look at your trade and your area, and tell you what the federal government actually buys from companies like yours — and whether there is a real lane for you. If there isn't, we will say so, and you pay nothing.</p>
+
+    <form action="https://formsubmit.co/pelaezcourier@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="FedAssist — getfedassist.com — free diagnosis request">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div>
+        <label for="f-name" data-i18n="f_name">Your name</label>
+        <input id="f-name" type="text" name="name" required autocomplete="name" data-i18n-ph="f_name_ph" placeholder="e.g., Carlos Mendez">
+      </div>
+      <div>
+        <label for="f-contact" data-i18n="f_contact">Phone or email — whichever you actually answer</label>
+        <input id="f-contact" type="text" name="contact" required autocomplete="tel email" data-i18n-ph="f_contact_ph" placeholder="you@company.com">
+      </div>
+      <div>
+        <label for="f-trade" data-i18n="f_trade">Your company &amp; trade (optional)</label>
+        <input id="f-trade" type="text" name="company_trade" data-i18n-ph="f_trade_ph" placeholder="e.g., Mendez Janitorial — commercial cleaning">
+      </div>
+      <button class="btn" type="submit" data-i18n="f_btn">Request my free diagnosis</button>
+      <p class="note" data-i18n="f_note">That's the whole form. We reply personally — no automated pitch, no spam, no list you can't leave. One conversation, and you decide.</p>
+      <p class="note" data-i18n="fam_line">No closing pressure: talk it over with your partner or your family and book when you are ready — the free diagnosis does not expire.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <p><strong>FedAssist Pro</strong> — <span data-i18n="foot_tag">your federal assistant</span></p>
+    <p><svg class="flag-ico" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect width="20" height="2" fill="#B3352B"/><rect y="4" width="20" height="2" fill="#B3352B"/><rect y="8" width="20" height="2" fill="#B3352B"/><rect y="12" width="20" height="2" fill="#B3352B"/><rect width="9" height="7" fill="#0C2340"/><circle cx="2" cy="2" r=".8" fill="#fff"/><circle cx="4.5" cy="2" r=".8" fill="#fff"/><circle cx="7" cy="2" r=".8" fill="#fff"/><circle cx="2" cy="4.5" r=".8" fill="#fff"/><circle cx="4.5" cy="4.5" r=".8" fill="#fff"/><circle cx="7" cy="4.5" r=".8" fill="#fff"/></svg><span data-i18n="foot_legal">FedAssist Pro is a private consulting service. It is not affiliated with SAM.gov, the GSA, or any government agency. SAM.gov registration is free.</span></p>
+    <p data-i18n="foot_prices">Prices in USD. Kickoff and proposal fees are fixed; Watch + Pipeline is month to month.</p>
+    <p>FedAssist Pro · 7322 SW 80th St Plaza, Miami, FL 33143 · henrypelaez05@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Toggle EN/ES — diccionario completo (todo el contenido, no solo el hero) ===== */
+var I18N = {
+en:{brand_tag:"Your federal assistant",nav_how:"How it works",nav_pricing:"Pricing",nav_faq:"FAQ",nav_cta:"Book your free diagnosis",hero_eyebrow:"For local service companies — janitorial · HVAC & plumbing · grounds · waste",hero_h1:"The federal government already buys what you sell.",hero_sub:"It just buys it through a system designed to confuse you. FedAssist Pro walks you from zero to your first proposal — guided SAM.gov registration, a weekly shortlist of contracts you can actually bid, and proposals assembled with you, step by step. Without promising contracts. Ever.",cta_main:"Book your free GovCon diagnosis",hero_micro:"Free 20-minute diagnosis · We are not SAM.gov — registration itself is free. If there is no federal lane for your trade, we tell you honestly — before you pay anything.",prob_eyebrow:"The problem",prob_h2:"Why good companies never win a federal contract",prob_1t:"Registered ≠ in the game",prob_1:"SAM.gov is a registry, not a pipeline. Thousands of companies register, activate — and hear nothing, because nobody is watching for the contracts that fit them. Being registered, by itself, wins exactly $0.",prob_2t:"Spray & pray burns your weeks",prob_2:"Bidding everything that moves means pricing jobs you are not eligible for, set aside for categories you do not hold, or floored below the legal wage — and finding out after the work is done. Most notices were never yours to win.",prob_3t:"The mills take the easy money",prob_3:"$599 to file a free form — then silence. No watch, no filter, no proposals. The registration was never the hard part. The system after it is.",trust_quote:"“SAM.gov is free, and registering yourself is free too. You pay us for the complete system — and for not walking it alone.”",trust_note:"That is the first thing we tell every client. Registration mills charge hundreds of dollars just to file the free form, without telling you it is free. We would rather you hear it from us.",how_eyebrow:"The system",how_h2:"How it works",how_lede:"Three parts. Plain language. You always know which step you are on — and we assume zero federal experience, because that is the normal starting point.",s1_num:"Step 1",s1_h:"Guided kickoff",s1_p:"We register your business in SAM.gov screen by screen until it is active — you type your own sensitive data, we guide every click. You also get a data drill of your trade: how much the government buys, who buys it, and where a company your size fits. Plus your NAICS codes (the categories the government files purchases under) and a professional capability statement.",s1_meta:"One-time setup · Typically 2–4 weeks — SAM's validation clock, not ours",s2_num:"Step 2",s2_h:"Daily watch, weekly short list",s2_p:"A watcher scans new federal notices daily with your codes, your area and your price range. Every candidate is triaged before it reaches you: Is the money real — above a sane profit floor? Is subcontracting even legal on this notice? Who holds it now, and when does it re-compete? You get one shortlist a week, each opportunity verified against the real notice and summarized in plain language. We recommend pursuing 1–2 a month, based on your real capacity. Not everything that moves.",s2_meta:"Weekly report · Re-compete and deadline alerts included",s3_num:"Step 3",s3_h:"Proposal, assembled",s3_p:"When you choose one to pursue, we extract every requirement, build the compliance checklist and assemble the complete package with your information — then review it adversarially before it goes out. You set your price. You sign. You click send.",s3_meta:"Per project · Your price, your signature, your send button",sample_tag:"Example — this is what a weekly card looks like",sample_g_t:"Green — fits you.",sample_g:"Janitorial services for a federal building near you. Your size, your area, enough time to bid. Quote sheet attached.",sample_a_t:"Amber — fits, with conditions.",sample_a:"Grounds work, but the deadline is tight and it needs a license you are still renewing. Possible — your call.",sample_r_t:"Red — skip it.",sample_r:"Reserved for a category your business does not qualify for, or priced below the legal wage floor. We show you why, so you never waste a week on it.",pr_eyebrow:"Pricing",pr_h2:"Published prices. No surprises.",pr_lede:"The same prices for everyone, on this page, before we ever talk. Compare: registration mills charge $599 for the free form alone.",p1_plan:"GovCon Kickoff",p1_per:"one-time",p1_a:"SAM.gov registration guided screen by screen, until active with your UEI (your business's federal ID number)",p1_b:"Data drill of your trade: what the government buys, which agencies, how much goes to small businesses",p1_c:"NAICS/PSC codes selected and SBA profile completed",p1_d:"Professional capability statement for your company",p1_e:"Your weekly watcher configured and on from week one",p2_plan:"Watch + Pipeline",p2_per:"per month · month to month · no lock-in",p2_a:"Weekly shortlist filtered to your trade, area and capacity — green, amber, red",p2_b:"Plain-language summary and a quote sheet for every opportunity",p2_c:"Re-compete and deadline alerts for your sector",p2_d:"Step-by-step guidance through every process, one instruction at a time",p2_e:"Cancel anytime — your SAM account, capability statement and documents stay yours",p3_plan:"Assembled Proposal",p3_per:"per project · fixed fee",p3_a:"Complete extraction of every requirement in the solicitation",p3_b:"Compliance checklist — nothing left to chance or to memory",p3_c:"Full package assembled with your company's information",p3_d:"Adversarial review (red team) before it goes out",p3_e:"You approve it, set your price, sign it and send it",far_line:"We never take a % of your contracts — it's illegal (FAR 52.203-5), and we wouldn't if it weren't.",fit_eyebrow:"Fit check",fit_h2:"Read this before you book anything",fit_yes_h:"FedAssist Pro is for you if…",fit_y1:"You run a local service company — janitorial, HVAC, plumbing, grounds, waste — with crews, licenses and insurance in order.",fit_y2:"You have never registered in SAM.gov — or you tried, hit the validation wall, and gave up. That second case is the one we see most.",fit_y3:"You can actually perform the work if you win. The system gets you to the table; your crews do the rest.",fit_y4:"You want a system and a guide — not a miracle, and not another software login to figure out alone.",fit_no_h:"It is not for you if…",fit_n1:"You want a guaranteed contract. Nobody honest can sell you that — see the pricing section above for why the ones who promise it are breaking the law.",fit_n2:"You cannot staff, license or insure the work yet. Get that in order first; the federal lane will still be there.",fit_n3:"Your trade has no real federal lane. Some don't — and the free diagnosis exists precisely to tell you that before you spend a dollar.",fit_n4:"You want someone to bid in your name and hand you the money. That is not how federal contracting works, and it is not this service.",proof_eyebrow:"The honest part",proof_h2:"No testimonials. No logos. Just the work.",proof_lede:"FedAssist Pro is new, and we will not decorate this page with other people's results or invented numbers. Here is what exists today — and it is documented.",proof_1t:"Built by an operator, not a marketing team.",proof_1:"FedAssist Pro is run by Henry A Pelaez, a SAM.gov-registered prime contractor whose own federal registration is active. He prepares real federal proposals — documented step by step, including the parts that went wrong — and the watcher, triage and checklists we sell are the same ones running his own bids.",proof_2t:"His own registration, the hard way.",proof_2:"His automatic validation failed, like it does for half the businesses that try. He worked the manual route — documents, a Federal Service Desk ticket, corrections — until his UEI was issued and the full registration was submitted. That error playbook is now built into the Kickoff, so clients do not walk it alone.",proof_3t:"A full proposal dry-run, on the record.",proof_3:"Before offering proposal assembly to anyone, we ran a complete dry-run against a live federal janitorial solicitation: every requirement extracted, the legal wage floor checked, the package assembled and red-teamed. What the dry-run could not prove is written down as a gap — not hidden, not rounded up.",stat_1:"federal janitorial contracts signed with work in Florida, FY2025",stat_2:"federal HVAC & plumbing contracts signed with work in Florida, FY2025",stat_3:"federal grounds maintenance contracts signed with work in Florida, FY2025",stat_src:"Source: USAspending.gov — the federal government's own spending records. The market is real and public. Whether your company fits it is what the diagnosis is for.",faq_h2:"Straight answers",q1:"Isn't SAM.gov free?",a1:"Yes — completely free, and we will say it before anyone else does. You can register yourself tonight. What you pay us for is everything around the form: the market drill for your trade, your capability statement, the weekly filtered watch, the proposal assembly, and a guide who has already made the mistakes so you don't have to.",q2:"Do you guarantee I will win a contract?",a2:"No. And distrust anyone who does — taking a percentage of a federal award is illegal (FAR 52.203-5), which tells you what kind of operation promises that. What we do guarantee is the work: an active registration, the right opportunities in front of you every week, and every proposal properly assembled. Winning depends on your price and your performance — that part is yours, and it should be.",q3:"Can I do this in Spanish?",a3:"Yes. English is our main language and Spanish is a full second option — guidance, summaries and calls can all run in Spanish. Use the EN/ES toggle at the top of this page: this entire site, not just the headline, is in Spanish too.",q4:"Can I cancel Watch + Pipeline?",a4:"Anytime. It is month to month, with no lock-in and no cancellation maze. If you cancel, everything stays yours: your SAM.gov registration, your capability statement and your documents. We would rather earn the next month than lock you into it.",q5:"I have zero experience with government contracts. Is that a problem?",a5:"That is the normal starting point — the service is designed assuming zero federal background. We lead, one instruction at a time, and explain every term the first time it appears (UEI, NAICS, set-aside — all of it). Your only jobs: type your own sensitive data, choose your price, sign, and do the work if you win.",cap_eyebrow:"Start here",cap_h2:"Book your free GovCon diagnosis",cap_lede:"Twenty minutes. We look at your trade and your area, and tell you what the federal government actually buys from companies like yours — and whether there is a real lane for you. If there isn't, we will say so, and you pay nothing.",f_name:"Your name",f_name_ph:"e.g., Carlos Mendez",f_contact:"Phone or email — whichever you actually answer",f_contact_ph:"you@company.com",f_trade:"Your company & trade (optional)",f_trade_ph:"e.g., Mendez Janitorial — commercial cleaning",f_btn:"Request my free diagnosis",f_note:"That's the whole form. We reply personally — no automated pitch, no spam, no list you can't leave. One conversation, and you decide.",opt_h:"Your real options, honestly",opt_1:"Do it yourself on SAM.gov — free. The cost is your time, and validation errors that can delay activation for weeks.",opt_2:"APEX Accelerators — free, government-funded help. The cost is waiting lists and office hours.",opt_3:"Registration firms — most never publish a total price. Ask yourself why.",opt_4:"FedAssist Pro — the total price is published right below, before we ever talk.",risk_cluster:"Month to month — cancel anytime · No % of your contracts, ever · The full price is on this page — no surprise charges on a sales call.",fam_line:"No closing pressure: talk it over with your partner or your family and book when you are ready — the free diagnosis does not expire.",foot_tag:"your federal assistant",foot_legal:"FedAssist Pro is a private consulting service. It is not affiliated with SAM.gov, the GSA, or any government agency. SAM.gov registration is free.",foot_prices:"Prices in USD. Kickoff and proposal fees are fixed; Watch + Pipeline is month to month."},
+es:{brand_tag:"Tu asistente federal",nav_how:"Cómo funciona",nav_pricing:"Precios",nav_faq:"Preguntas",nav_cta:"Agende su diagnóstico gratuito",hero_eyebrow:"Para compañías locales de servicios — limpieza · HVAC y plomería · áreas verdes · residuos",hero_h1:"El gobierno federal ya compra lo que tú vendes.",hero_sub:"Solo que lo compra a través de un sistema diseñado para confundirte. FedAssist Pro te lleva de cero a tu primera propuesta — registro guiado en SAM.gov, una lista corta semanal de contratos que sí puedes cotizar, y propuestas armadas contigo, paso a paso. Sin prometer contratos. Nunca.",cta_main:"Agende su diagnóstico GovCon gratuito",hero_micro:"Diagnóstico gratuito de 20 minutos · No somos SAM.gov — el registro en sí es gratis. Si su oficio no tiene carril federal, se lo diremos con honestidad — antes de que pague nada.",prob_eyebrow:"El problema",prob_h2:"Por qué las buenas compañías nunca ganan un contrato federal",prob_1t:"Registrado ≠ dentro del juego",prob_1:"SAM.gov es un registro, no una tubería. Miles de compañías se registran, quedan activas — y no escuchan nada, porque nadie está vigilando los contratos que encajan con ellas. Estar registrado, por sí solo, gana exactamente $0.",prob_2t:"Disparar a todo quema tus semanas",prob_2:"Licitar todo lo que se mueve significa cotizar trabajos para los que no eres elegible, reservados para categorías que no tienes, o con precios por debajo del piso salarial legal — y enterarte después de hecho el trabajo. La mayoría de los avisos nunca fueron tuyos para ganar.",prob_3t:"Las fábricas se quedan con el dinero fácil",prob_3:"$599 por llenar un formulario gratuito — y después silencio. Sin vigilancia, sin filtro, sin propuestas. El registro nunca fue la parte difícil. El sistema que viene después, sí.",trust_quote:"“SAM.gov es gratis, y registrarte por tu cuenta también es gratis. Nos pagas por el sistema completo — y por no caminarlo solo.”",trust_note:"Eso es lo primero que le decimos a cada cliente. Las fábricas de registros cobran cientos de dólares solo por llenar el formulario gratuito, sin decirte que es gratis. Preferimos que lo escuches de nosotros.",how_eyebrow:"El sistema",how_h2:"Cómo funciona",how_lede:"Tres partes. Lenguaje simple. Siempre sabes en qué paso vas — y asumimos cero experiencia federal, porque ese es el punto de partida normal.",s1_num:"Paso 1",s1_h:"Arranque guiado",s1_p:"Registramos tu negocio en SAM.gov pantalla por pantalla hasta que quede activo — tú tecleas tus datos sensibles, nosotros guiamos cada clic. También recibes el drill de datos de tu oficio: cuánto compra el gobierno, quién lo compra y dónde encaja una compañía de tu tamaño. Más tus códigos NAICS (las categorías con las que el gobierno clasifica las compras) y un capability statement profesional.",s1_meta:"Pago único de arranque · Típicamente 2–4 semanas — el reloj de validación lo pone SAM, no nosotros",s2_num:"Paso 2",s2_h:"Vigilancia diaria, lista corta semanal",s2_p:"Un vigilante escanea los avisos federales nuevos a diario con tus códigos, tu zona y tu banda de precios. Cada candidato pasa un triaje antes de llegar a ti: ¿el dinero es real — por encima de un piso de rentabilidad sano? ¿Subcontratar es siquiera legal en este aviso? ¿Quién lo tiene hoy, y cuándo se re-compite? Tú recibes una lista corta por semana, cada oportunidad verificada contra el aviso real y resumida en lenguaje simple. Recomendamos perseguir 1–2 al mes, según tu capacidad real. No todo lo que se mueve.",s2_meta:"Reporte semanal · Alertas de re-competencias y fechas límite incluidas",s3_num:"Paso 3",s3_h:"Propuesta armada",s3_p:"Cuando eliges una para perseguir, extraemos cada requisito, construimos la lista de cumplimiento y armamos el paquete completo con tu información — y lo revisamos de forma adversarial antes de que salga. Tú pones tu precio. Tú firmas. Tú das el clic de envío.",s3_meta:"Por proyecto · Tu precio, tu firma, tu botón de envío",sample_tag:"Ejemplo — así se ve una tarjeta semanal",sample_g_t:"Verde — encaja contigo.",sample_g:"Servicios de limpieza para un edificio federal cerca de ti. Tu tamaño, tu zona, tiempo suficiente para cotizar. Hoja de cotización adjunta.",sample_a_t:"Ámbar — encaja, con condiciones.",sample_a:"Trabajo de áreas verdes, pero la fecha límite es apretada y pide una licencia que aún estás renovando. Posible — tú decides.",sample_r_t:"Rojo — sáltala.",sample_r:"Reservada para una categoría en la que tu negocio no califica, o con precio por debajo del piso salarial legal. Te mostramos el porqué, para que nunca pierdas una semana en eso.",pr_eyebrow:"Precios",pr_h2:"Precios publicados. Sin sorpresas.",pr_lede:"Los mismos precios para todos, en esta página, antes de que hablemos. Compara: las fábricas de registros cobran $599 solo por el formulario gratuito.",p1_plan:"Arranque GovCon",p1_per:"pago único",p1_a:"Registro en SAM.gov guiado pantalla por pantalla, hasta quedar activo con tu UEI (el número de identificación federal de tu negocio)",p1_b:"Drill de datos de tu oficio: qué compra el gobierno, qué agencias, cuánto va a negocios pequeños",p1_c:"Códigos NAICS/PSC seleccionados y perfil SBA completo",p1_d:"Capability statement profesional para tu compañía",p1_e:"Tu vigilante semanal configurado y encendido desde la primera semana",p2_plan:"Vigilancia + Pipeline",p2_per:"al mes · mes a mes · sin permanencia",p2_a:"Lista corta semanal filtrada a tu oficio, zona y capacidad — verde, ámbar, rojo",p2_b:"Resumen en lenguaje simple y hoja de cotización para cada oportunidad",p2_c:"Alertas de re-competencias y fechas límite de tu sector",p2_d:"Guía paso a paso en cada proceso, una instrucción a la vez",p2_e:"Cancela cuando quieras — tu cuenta SAM, tu capability statement y tus documentos se quedan contigo",p3_plan:"Propuesta Armada",p3_per:"por proyecto · fee fijo",p3_a:"Extracción completa de cada requisito de la solicitud",p3_b:"Lista de cumplimiento — nada librado al azar ni a la memoria",p3_c:"Paquete completo armado con la información de tu compañía",p3_d:"Revisión adversarial (red team) antes de que salga",p3_e:"Tú lo apruebas, pones tu precio, lo firmas y lo envías",far_line:"Nunca tomamos un % de tus contratos — es ilegal (FAR 52.203-5), y no lo haríamos aunque no lo fuera.",fit_eyebrow:"Chequeo de encaje",fit_h2:"Lee esto antes de agendar nada",fit_yes_h:"FedAssist Pro es para ti si…",fit_y1:"Tienes una compañía local de servicios — limpieza, HVAC, plomería, áreas verdes, residuos — con equipos, licencias y seguros en orden.",fit_y2:"Nunca te has registrado en SAM.gov — o lo intentaste, chocaste con la pared de la validación y te rendiste. Ese segundo caso es el que más vemos.",fit_y3:"Puedes ejecutar el trabajo de verdad si ganas. El sistema te lleva a la mesa; tus equipos hacen el resto.",fit_y4:"Quieres un sistema y un guía — no un milagro, ni otro software que tengas que descifrar solo.",fit_no_h:"No es para ti si…",fit_n1:"Quieres un contrato garantizado. Nadie honesto puede venderte eso — mira la sección de precios para entender por qué quienes lo prometen están violando la ley.",fit_n2:"Todavía no puedes personalizar, licenciar ni asegurar el trabajo. Pon eso en orden primero; el carril federal seguirá ahí.",fit_n3:"Tu oficio no tiene un carril federal real. Algunos no lo tienen — y el diagnóstico gratuito existe precisamente para decírtelo antes de que gastes un dólar.",fit_n4:"Quieres que alguien licite en tu nombre y te entregue el dinero. Así no funciona la contratación federal, y este servicio no es eso.",proof_eyebrow:"La parte honesta",proof_h2:"Sin testimonios. Sin logos. Solo el trabajo.",proof_lede:"FedAssist Pro es nuevo, y no vamos a decorar esta página con resultados de otros ni cifras inventadas. Esto es lo que existe hoy — y está documentado.",proof_1t:"Construido por un operador, no por un equipo de marketing.",proof_1:"FedAssist Pro lo opera Henry A Pelaez, un contratista principal registrado en SAM.gov cuyo propio registro federal está activo. Él prepara propuestas federales reales — documentado paso a paso, incluyendo las partes que salieron mal — y el vigilante, el triaje y las listas que vendemos son los mismos que corren en sus propias licitaciones.",proof_2t:"Su propio registro, por la ruta dura.",proof_2:"Su validación automática falló, como le pasa a la mitad de los negocios que lo intentan. Trabajó la ruta manual — documentos, un ticket del Federal Service Desk, correcciones — hasta que su UEI fue emitido y el registro completo quedó enviado. Ese manual de errores ya viene incorporado en el Arranque, para que los clientes no lo caminen solos.",proof_3t:"Un dry-run completo de propuesta, en el registro.",proof_3:"Antes de ofrecer el armado de propuestas a nadie, corrimos un dry-run completo contra una solicitud federal real de limpieza: cada requisito extraído, el piso salarial legal verificado, el paquete armado y sometido a red team. Lo que el dry-run no pudo probar quedó escrito como brecha — no escondido, no redondeado hacia arriba.",stat_1:"contratos federales de limpieza firmados con trabajo en Florida, FY2025",stat_2:"contratos federales de HVAC y plomería firmados con trabajo en Florida, FY2025",stat_3:"contratos federales de mantenimiento de áreas verdes firmados con trabajo en Florida, FY2025",stat_src:"Fuente: USAspending.gov — los registros de gasto del propio gobierno federal. El mercado es real y público. Si tu compañía encaja en él es lo que el diagnóstico determina.",faq_h2:"Respuestas directas",q1:"¿SAM.gov no es gratis?",a1:"Sí — completamente gratis, y te lo diremos antes que nadie. Puedes registrarte tú mismo esta noche. Lo que nos pagas es todo lo que rodea al formulario: el drill de mercado de tu oficio, tu capability statement, la vigilancia semanal filtrada, el armado de propuestas, y un guía que ya cometió los errores para que tú no tengas que cometerlos.",q2:"¿Garantizan que ganaré un contrato?",a2:"No. Y desconfía de quien lo haga — cobrar un porcentaje de un award federal es ilegal (FAR 52.203-5), y eso te dice qué clase de operación lo promete. Lo que sí garantizamos es el trabajo: un registro activo, las oportunidades correctas frente a ti cada semana, y cada propuesta armada como se debe. Ganar depende de tu precio y tu ejecución — esa parte es tuya, y debe serlo.",q3:"¿Puedo hacer esto en español?",a3:"Sí. El inglés es nuestro idioma principal y el español es una segunda opción completa — la guía, los resúmenes y las llamadas pueden correr en español. Usa el selector EN/ES arriba en esta página: todo el sitio, no solo el titular, está también en español.",q4:"¿Puedo cancelar Vigilancia + Pipeline?",a4:"Cuando quieras. Es mes a mes, sin permanencia y sin laberintos de cancelación. Si cancelas, todo se queda contigo: tu registro en SAM.gov, tu capability statement y tus documentos. Preferimos ganarnos el próximo mes que amarrarte.",q5:"No tengo ninguna experiencia con contratos del gobierno. ¿Es un problema?",a5:"Es el punto de partida normal — el servicio está diseñado asumiendo cero formación federal. Nosotros lideramos, una instrucción a la vez, y explicamos cada término la primera vez que aparece (UEI, NAICS, set-aside — todos). Tus únicos trabajos: teclear tus datos sensibles, elegir tu precio, firmar, y hacer el trabajo si ganas.",cap_eyebrow:"Empieza aquí",cap_h2:"Agende su diagnóstico GovCon gratuito",cap_lede:"Veinte minutos. Revisamos su oficio y su zona, y le decimos qué compra realmente el gobierno federal a compañías como la suya — y si existe un carril real para usted. Si no existe, se lo diremos, y no paga nada.",f_name:"Tu nombre",f_name_ph:"ej., Carlos Méndez",f_contact:"Teléfono o email — el que sí contestas",f_contact_ph:"tu@compania.com",f_trade:"Tu compañía y oficio (opcional)",f_trade_ph:"ej., Mendez Janitorial — limpieza comercial",f_btn:"Pedir mi diagnóstico gratuito",f_note:"Ese es todo el formulario. Respondemos personalmente — sin pitch automático, sin spam, sin listas de las que no puedas salir. Una conversación, y usted decide.",opt_h:"Sus opciones reales, con honestidad",opt_1:"Hacerlo usted mismo en SAM.gov — gratis. El costo es su tiempo, y los errores de validación que pueden atrasar la activación por semanas.",opt_2:"APEX Accelerators — ayuda gratuita financiada por el gobierno. El costo son las listas de espera y los horarios de oficina.",opt_3:"Firmas de registro — la mayoría nunca publica un precio total. Pregúntese por qué.",opt_4:"FedAssist Pro — el precio total está publicado aquí abajo, antes de que hablemos.",risk_cluster:"Mes a mes — cancele cuando quiera · Sin % de sus contratos, nunca · El precio completo está en esta página — sin cargos sorpresa en una llamada de ventas.",fam_line:"Sin presión de cierre: consúltelo con su socio o su familia y agende cuando esté listo — el diagnóstico gratuito no caduca.",foot_tag:"tu asistente federal",foot_legal:"FedAssist Pro es un servicio privado de consultoría. No está afiliado a SAM.gov, la GSA ni ninguna agencia del gobierno. El registro en SAM.gov es gratis.",foot_prices:"Precios en USD. Arranque y propuestas son fees fijos; Vigilancia + Pipeline es mes a mes."}
+};
+function setLang(l){
+  var d=I18N[l]; if(!d) return;
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n"); if(d[k]!==undefined) el.textContent=d[k];});
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){var k=el.getAttribute("data-i18n-ph"); if(d[k]!==undefined) el.setAttribute("placeholder",d[k]);});
+  document.getElementById("btn-en").setAttribute("aria-pressed", l==="en" ? "true":"false");
+  document.getElementById("btn-es").setAttribute("aria-pressed", l==="es" ? "true":"false");
+}
+document.getElementById("btn-en").addEventListener("click",function(){setLang("en")});
+document.getElementById("btn-es").addEventListener("click",function(){setLang("es")});
+</script>
+</body>
+</html>
